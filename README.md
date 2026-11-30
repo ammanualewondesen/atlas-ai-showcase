@@ -100,3 +100,73 @@ version-controlled repository.
 
 This repository presents the project's architecture,
 engineering objectives and technical capabilities.
+
+## Agent Orchestration
+
+The expanded Atlas architecture integrates Hermes Agent
+with custom intelligence and execution services.
+
+```mermaid
+flowchart TD
+    U[User] --> A[Hermes Agent]
+    A --> R[Intelligent Router]
+    R --> D[Deterministic Tools]
+    R --> B[Inference Bridge]
+    B --> M[Local Ollama Models]
+    R --> K[Knowledge MCP]
+    K --> S[Hybrid Retrieval]
+    S --> I[Knowledge Index]
+    S --> P[Persistent Memory]
+    R --> V[Academic Intelligence]
+    E[Benchmark Engine] --> B
+```
+
+### Custom Engineering
+
+- Intelligent request routing
+- Executive agent policies
+- Deterministic action execution
+- Knowledge and academic MCP integration
+- Hybrid retrieval and document indexing
+- Local model inference and streaming
+- Service isolation and operational diagnostics
+- Earlier OpenClaw administration tooling
+
+## Custom Model Configurations
+
+| Configuration | Base Model | Context Window |
+|---|---|---|
+| Atlas Local 8B | Qwen3 | 16K |
+| Atlas Local 8B 32K | Qwen3 | 32K |
+
+Both configurations customize existing foundation models
+through Ollama. They are not independently trained models.
+
+## Engineering Documentation
+
+The private engineering repository includes:
+
+- 13 system architecture diagrams
+- 13 corresponding editable Graphviz files
+- 4 architecture decision records
+- 9 engineering evaluation documents
+- Operational runbooks
+- Systemd infrastructure configurations
+- Automated component tests
+- Model qualification and evaluation tools
+
+## Version Milestones
+
+| Version | Description |
+|---|---|
+| v0.1 | Consolidated intelligence source baseline |
+| v0.2 | Agent orchestration and distributed architecture |
+
+## Third-Party Attribution
+
+Atlas integrates existing technologies including Hermes Agent,
+OpenClaw tooling, Ollama and Qwen language models.
+
+Custom contributions focus on orchestration, retrieval,
+reasoning, evaluation and infrastructure rather than
+development of the underlying foundation models.
