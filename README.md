@@ -173,9 +173,6 @@ development of the underlying foundation models.
 
 ## Operational Demonstrations
 
-These demonstrations show Atlas interacting with a
-messaging interface and its underlying infrastructure.
-
 | Remote System Monitoring | Model Fallback |
 |---|---|
 | <img src="screenshots/terminal-monitoring.jpeg" width="320"> | <img src="screenshots/model-fallback.jpeg" width="320"> |
@@ -183,8 +180,7 @@ messaging interface and its underlying infrastructure.
 ### Remote System Monitoring
 
 Natural-language system inspection through WhatsApp,
-including Linux memory utilization and structured
-diagnostic responses.
+including Linux memory utilization and diagnostic responses.
 
 ### Hybrid Model Fallback
 
@@ -192,154 +188,25 @@ The agent detects a provider rate limit and selects
 a locally configured Ollama model.
 
 This demonstrates fallback selection and notification,
-rather than guaranteed successful task completion.
+not guaranteed successful completion of the request.
 
-## Runtime Architecture
+## Engineering Challenges
 
-```mermaid
-flowchart TD
-    U[WhatsApp] --> H[Hermes Agent Gateway]
-    H --> R[Model Router]
-    R --> P[Primary Model Provider]
-    P -->|Rate Limited| L[Local Ollama Model]
-    R --> T[Controlled System Tools]
-    R --> K[Knowledge MCP]
-    K --> M[Persistent Memory]
-    K --> S[Semantic Retrieval]
-    T --> I[System Inspection]
-    L --> O[Agent Response]
-    P --> O
-    I --> O
-    O --> U
-cat >> README.md <<'EOF'
-
-## Operational Demonstrations
-
-These demonstrations show Atlas interacting with a
-messaging interface and its underlying infrastructure.
-
-| Remote System Monitoring | Model Fallback |
+| Challenge | Engineering Approach |
 |---|---|
-| <img src="screenshots/terminal-monitoring.jpeg" width="320"> | <img src="screenshots/model-fallback.jpeg" width="320"> |
+| Provider availability | Hybrid inference and fallback |
+| Reasoning reliability | Deterministic computation |
+| Knowledge retention | Persistent memory and hybrid retrieval |
+| Remote accessibility | WhatsApp integration |
+| Hardware constraints | Distributed inference |
+| Service reliability | Linux and systemd |
+| Model selection | Benchmarking and evaluation |
 
-### Remote System Monitoring
+## Current Limitations
 
-Natural-language system inspection through WhatsApp,
-including Linux memory utilization and structured
-diagnostic responses.
+Atlas is an experimental engineering system.
+Independent deployment reproducibility and comprehensive
+end-to-end reliability require further validation.
 
-### Hybrid Model Fallback
-
-The agent detects a provider rate limit and selects
-a locally configured Ollama model.
-
-This demonstrates fallback selection and notification,
-rather than guaranteed successful task completion.
-
-## Runtime Architecture
-
-```mermaid
-flowchart TD
-    U[WhatsApp] --> H[Hermes Agent Gateway]
-    H --> R[Model Router]
-    R --> P[Primary Model Provider]
-    P -->|Rate Limited| L[Local Ollama Model]
-    R --> T[Controlled System Tools]
-    R --> K[Knowledge MCP]
-    K --> M[Persistent Memory]
-    K --> S[Semantic Retrieval]
-    T --> I[System Inspection]
-    L --> O[Agent Response]
-    P --> O
-    I --> O
-    O --> U
-## 3. Commit and push Atlas AI
-
-After confirming the screenshots are safe to share:
-
-```bash
-cd ~/GitHub/atlas-ai-showcase
-
-git add README.md screenshots/terminal-monitoring.jpeg \
-screenshots/model-fallback.jpeg
-
-git diff --cached --check &&
-gitleaks protect --staged --redact &&
-git commit -m "docs: showcase live agent demonstrations and hybrid inference architecture" &&
-git push origin main
-cd ~/GitHub/etpayrent-showcase
-
-sed -i '/^## Engineering Validation/,$d' README.md
-
-cat >> README.md <<'EOF'
-## Engineering Qualification
-
-Validated on November 29, 2026.
-
-| Test Suite | Passed | Failed |
-|---|---:|---:|
-| Java backend tests | 154 | 0 |
-| Postman API assertions | 42 | 0 |
-| Authenticated integration checks | 43 | 0 |
-| Authenticated browser tests | 5 | 0 |
-| Frontend smoke tests | 17 | 0 |
-| Accessibility tests | 4 | 0 |
-| **Total checks and assertions** | **265** | **0** |
-
-## Performance Engineering
-
-Authenticated property retrieval benchmark using
-100 synthetic landlords, 500 properties and 5,000
-rental units.
-
-| Concurrent Workers | Requests | Requests/sec | p95 Latency |
-|---:|---:|---:|---:|
-| 1 | 200 | 62.72 | 28.09 ms |
-| 5 | 500 | 134.69 | 80.44 ms |
-| 10 | 1000 | 151.27 | 106.11 ms |
-| 25 | 1500 | 161.51 | 285.57 ms |
-| 50 | 2000 | 165.04 | 558.22 ms |
-| 100 | 3000 | 178.83 | 1035.62 ms |
-
-### Results
-
-- 8,200 validated API responses.
-- Zero unexpected responses.
-- Zero detected property ownership mismatches.
-- Peak observed throughput of 178.83 requests/sec.
-- The 50-worker stage met the one-second p95 target.
-- The 100-worker stage exceeded the latency target.
-
-These results represent an isolated property retrieval
-benchmark, not guaranteed production capacity.
-
-## Deployment Engineering
-
-The redesigned application was deployed on
-November 29, 2026.
-
-Live application: https://etpayrent.com
-
-The deployment included:
-
-- Versioned Docker release images.
-- Production database restoration rehearsal.
-- Coordinated database and document backups.
-- Backup checksum verification.
-- Legacy application preservation.
-- Redis-backed authentication infrastructure.
-- Production demonstration-mode safeguards.
-- Post-deployment HTTP and API verification.
-
-## Development Roadmap
-
-- Payment provider integration.
-- Production security hardening.
-- Live communication delivery verification.
-- Document authorization validation.
-- Operational monitoring.
-- Pilot customer onboarding.
-
-Payment processing is not currently enabled.
-The qualification results do not constitute a
-comprehensive external security audit.
+Personal memories, credentials and sensitive runtime
+configuration remain private.
